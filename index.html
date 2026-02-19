@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Month Anniversary</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=1471&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            perspective: 1000px;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border-radius: 5px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-top: 150px solid #f8b195;
+            transform-origin: top;
+            transition: all 0.5s ease;
+            z-index: 3;
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: #fff2fa;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .anniversary-text {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 60px; /* ปรับตำแหน่งข้อความลงมา */
+            color: #f71b8a;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px; /* ขนาดดอกไม้ใหญ่ขึ้น */
+            color: white; /* ดอกไม้สีขาว */
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.3)); /* เงาดอกไม้ */
+        }
+
+        .flower.left {
+            left: 60px;
+            top: 50%;
+        }
+
+        .flower.right {
+            right: 60px;
+            top: 50%;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: white;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.3)); /* เงาหัวใจ */
+        }
+
+        .letter {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            background: #f55ba8;
+            border-radius: 5px;
+            padding: 20px;
+            box-sizing: border-box;
+            top: 0;
+            left: 5%;
+            transform: scale(0.9) translateY(0);
+            transition: all 0.5s ease 0.3s;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fcfcfc;
+            font-family: 'Comic Sans MS', cursive;
+            opacity: 0;
+        }
+
+        .letter-content {
+            text-align: center;
+            line-height: 1.8;
+            font-size: 18px;
+            animation: typing 3s steps(40) 1s 1 normal both;
+            white-space: pre-wrap;
+            overflow: hidden;
+        }
+
+        .envelope-container.open .envelope:before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-container.open .letter {
+            transform: scale(1) translateY(-50px);
+            opacity: 1;
+            z-index: 4;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(-50%); }
+            50% { transform: translateY(-10px) translateX(-50%); }
+        }
+    </style>
+</head>
+<body>
+    <div class="envelope-wrapper">
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-front">
+                    <div class="anniversary-text">Anniversary 1 month</div>
+                    <div class="flower left">🌻</div>
+                    <div class="flower right">🌷</div>
+                    <div class="heart">🤍</div>
+                </div>
+            </div>
+            <div class="letter">
+                <div class="letter-content">
+🤍 สุขสันต์วันครบรอบ 1 เดือนน๊าค้าบบ 🤍
+
+🤍รักแฟนมากๆนะค้าบ🤍
+🤍อยู่กับเด็กดื้อคนนี้ไปนานนะๆ🤍 
+
+ผมรักพี่อายมากน๊าค้าบ จุ๊บๆ 😘
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.envelope-container').addEventListener('click', function() {
+            this.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
